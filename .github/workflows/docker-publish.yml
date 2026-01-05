@@ -2,7 +2,7 @@ name: Build and Push Docker Image
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["master"]
 
 jobs:
   build-and-push:
@@ -41,7 +41,7 @@ jobs:
         run: |
           # Pull the image we just built
           docker pull ghcr.io/${{ env.REPO_LOWER }}:latest
-          
+
           # Run it with secrets injected as env vars
           # We use a simple check to see if it accepts the vars; in a real app, you might curl an endpoint
           docker run -d \
@@ -53,10 +53,10 @@ jobs:
             
           # Wait for it to start
           sleep 5
-          
+
           # Verify it's up
           curl -f http://localhost:3000
-          
+
           # Cleanup
           docker stop test-container
           docker rm test-container
